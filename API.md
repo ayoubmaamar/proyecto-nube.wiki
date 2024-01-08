@@ -1,6 +1,6 @@
 Creating an API for CRUD (Create, Read, Update, Delete) operations for all collections in a MongoDB database typically involves several steps, including setting up a server, defining the API endpoints, and implementing the logic for each operation. Here's a general outline using Node.js with Express and Mongoose, which are common choices for working with MongoDB:
 
-# 1. Setting Up the Environment
+##  1. Setting Up the Environment
 First, ensure you have Node.js and npm (Node Package Manager) installed. Then, initialize a new Node.js project and install the necessary packages.
 
 bash
