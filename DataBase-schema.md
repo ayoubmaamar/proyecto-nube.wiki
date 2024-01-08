@@ -6,7 +6,7 @@ Schemas :
 
 ## 1. Entities and Attributes
 
-## a. User
+### a. User
 * UserID (Primary Key)
 * Name
 * Email
