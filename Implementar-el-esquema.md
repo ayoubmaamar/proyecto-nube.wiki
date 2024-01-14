@@ -25,7 +25,7 @@ async function main() {
     } finally {
         await client.close();
     }
-}
+}`
 
 `async function setupDatabase(db) {
     // Crear colecciones
