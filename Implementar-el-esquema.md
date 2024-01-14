@@ -27,38 +27,38 @@ async function main() {
     }
 }
 
-`async function setupDatabase(db) {`
-    `// Crear colecciones`
-    `const usersCollection = await db.createCollection('users', {`
-        `validator: {`
-            `$jsonSchema: {`
-                `bsonType: "object",`
-                `required: ["UserID", "Name", "Email", "UserType"],`
-                `properties: {`
-                    `UserID: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `Name: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `Email: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `OAuthToken: {`
-                        `bsonType: "string"`
-                    `},`
-                    `UserType: {`
-                        `enum: ["Participant", "Organizer", "Admin"],`
-                        `description: "can only be one of the enum values and is required"`
-                    `}`
-                `}`
-            `}`
-        `}`
-    `});`
-    `await usersCollection.createIndex({ "UserID": 1 }, { unique: true });`
+`async function setupDatabase(db) {
+    // Crear colecciones
+    const usersCollection = await db.createCollection('users', {
+        validator: {
+            $jsonSchema: {
+                bsonType: "object",
+                required: ["UserID", "Name", "Email", "UserType"],
+                properties: {
+                    UserID: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Name: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Email: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    OAuthToken: {
+                        bsonType: "string"
+                    },
+                    UserType: {
+                        enum: ["Participant", "Organizer", "Admin"],
+                        description: "can only be one of the enum values and is required"
+                    }
+                }
+            }
+        }
+    });
+    await usersCollection.createIndex({ "UserID": 1 }, { unique: true });
 
     // Repite este proceso para las demás colecciones: games, caches, etc.
     // Define los campos y los índices de acuerdo a tus requisitos.
