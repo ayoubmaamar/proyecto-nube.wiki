@@ -69,5 +69,4 @@ async function setupDatabase(db) {
     // Continúa con la creación de todas las colecciones necesarias
 }
 
-main().catch(console.error);
-`
+main().catch(console.error);`
