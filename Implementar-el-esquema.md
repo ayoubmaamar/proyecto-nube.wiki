@@ -25,9 +25,9 @@ async function main() {
     } finally {
         await client.close();
     }
-}`
+}
 
-`async function setupDatabase(db) {
+async function setupDatabase(db) {
     // Crear colecciones
     const usersCollection = await db.createCollection('users', {
         validator: {
