@@ -4,51 +4,71 @@ Primero, asegúrate de tener instalado Node.js y el cliente de MongoDB para Node
 
 Ahora, aquí tienes un script básico que define las colecciones y sus esquemas según tus especificaciones. Ten en cuenta que este es un punto de partida y podría necesitar ajustes según tus necesidades específicas.
 
+Javascript
+
 `const { MongoClient } = require('mongodb');
 
 async function main() {
-    /**
-     * Conexión a MongoDB Atlas - reemplaza con tus credenciales
-     */
     const uri = "TU_URI_DE_CONEXIÓN_A_MONGODB_ATLAS";
-    const client = new MongoClient(uri);
+    const client = new MongoClient(uri, { useNewUrlParser: true, useUnifiedTopology: true });
 
     try {
         await client.connect();
-
-        // Aquí definimos los esquemas y creamos las colecciones.
         const db = client.db("nombre_de_tu_base_de_datos");
 
-        // Colección de Usuarios
-        const users = db.collection('users');
-        await users.createIndex({ "UserID": 1 }, { unique: true });
+        // Crear las colecciones y establecer los índices
+        await setupDatabase(db);
 
-        // Colección de Juegos
-        const games = db.collection('games');
-        await games.createIndex({ "GameID": 1 }, { unique: true });
-
-        // Colección de Caches
-        const caches = db.collection('caches');
-        await caches.createIndex({ "CacheID": 1 }, { unique: true });
-
-        // Colección de Participación
-        const participations = db.collection('participations');
-        await participations.createIndex({ "ParticipationID": 1 }, { unique: true });
-
-        // Colección de Descubrimiento de Caches
-        const cacheDiscoveries = db.collection('cacheDiscoveries');
-        await cacheDiscoveries.createIndex({ "DiscoveryID": 1 }, { unique: true });
-
-        // Colección de Almacenamiento de Imágenes
-        const imageStorage = db.collection('imageStorage');
-        await imageStorage.createIndex({ "ImageID": 1 }, { unique: true });
-
-        console.log("Colecciones y esquemas creados exitosamente.");
+        console.log("La base de datos ha sido creada y configurada exitosamente.");
     } catch (e) {
-        console.error(e);
+        console.error("Error al configurar la base de datos:", e);
     } finally {
         await client.close();
     }
+}
+
+async function setupDatabase(db) {
+    // Crear colecciones
+    const usersCollection = await db.createCollection('users', {
+        validator: {
+            $jsonSchema: {
+                bsonType: "object",
+                required: ["UserID", "Name", "Email", "UserType"],
+                properties: {
+                    UserID: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Name: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Email: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    OAuthToken: {
+                        bsonType: "string"
+                    },
+                    UserType: {
+                        enum: ["Participant", "Organizer", "Admin"],
+                        description: "can only be one of the enum values and is required"
+                    }
+                }
+            }
+        }
+    });
+    await usersCollection.createIndex({ "UserID": 1 }, { unique: true });
+
+    // Repite este proceso para las demás colecciones: games, caches, etc.
+    // Define los campos y los índices de acuerdo a tus requisitos.
+    // ...
+
+    // Ejemplo para otra colección (juegos):
+    // const gamesCollection = await db.createCollection('games', { ... });
+    // await gamesCollection.createIndex({ "GameID": 1 }, { unique: true });
+
+    // Continúa con la creación de todas las colecciones necesarias
 }
 
 main().catch(console.error);
