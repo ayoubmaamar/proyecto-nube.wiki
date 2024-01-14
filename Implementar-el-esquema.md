@@ -6,69 +6,71 @@ Ahora, aquí tienes un script básico que define las colecciones y sus esquemas 
 
 Javascript
 
-`const { MongoClient } = require('mongodb');`
+`
+const { MongoClient } = require('mongodb');
 
-`async function main() {`
-    `const uri = "TU_URI_DE_CONEXIÓN_A_MONGODB_ATLAS";`
-    `const client = new MongoClient(uri, { useNewUrlParser: true, useUnifiedTopology: true });`
+async function main() {
+    const uri = "TU_URI_DE_CONEXIÓN_A_MONGODB_ATLAS";
+    const client = new MongoClient(uri, { useNewUrlParser: true, useUnifiedTopology: true });
 
-    `try {`
-        `await client.connect();`
-        `const db = client.db("nombre_de_tu_base_de_datos");`
+    try {
+        await client.connect();
+        const db = client.db("nombre_de_tu_base_de_datos");
 
-        `// Crear las colecciones y establecer los índices`
-        `await setupDatabase(db);`
+        // Crear las colecciones y establecer los índices
+        await setupDatabase(db);
 
-        `console.log("La base de datos ha sido creada y configurada exitosamente.");`
-    `} catch (e) {`
-        `console.error("Error al configurar la base de datos:", e);`
-    `} finally {`
-        `await client.close();`
-    `}`
-`}`
+        console.log("La base de datos ha sido creada y configurada exitosamente.");
+    } catch (e) {
+        console.error("Error al configurar la base de datos:", e);
+    } finally {
+        await client.close();
+    }
+}
 
-`async function setupDatabase(db) {`
-    `// Crear colecciones`
-    `const usersCollection = await db.createCollection('users', {`
-        `validator: {`
-            `$jsonSchema: {`
-                `bsonType: "object",`
-                `required: ["UserID", "Name", "Email", "UserType"],`
-                `properties: {`
-                    `UserID: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `Name: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `Email: {`
-                        `bsonType: "string",`
-                        `description: "must be a string and is required"`
-                    `},`
-                    `OAuthToken: {`
-                        `bsonType: "string"`
-                    `},`
-                    `UserType: {`
-                        `enum: ["Participant", "Organizer", "Admin"],`
-                        `description: "can only be one of the enum values and is required"`
-                    `}`
-                `}`
-            `}`
-        `}`
-    `});`
-    `await usersCollection.createIndex({ "UserID": 1 }, { unique: true });`
+async function setupDatabase(db) {
+    // Crear colecciones
+    const usersCollection = await db.createCollection('users', {
+        validator: {
+            $jsonSchema: {
+                bsonType: "object",
+                required: ["UserID", "Name", "Email", "UserType"],
+                properties: {
+                    UserID: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Name: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    Email: {
+                        bsonType: "string",
+                        description: "must be a string and is required"
+                    },
+                    OAuthToken: {
+                        bsonType: "string"
+                    },
+                    UserType: {
+                        enum: ["Participant", "Organizer", "Admin"],
+                        description: "can only be one of the enum values and is required"
+                    }
+                }
+            }
+        }
+    });
+    await usersCollection.createIndex({ "UserID": 1 }, { unique: true });
 
-    `// Repite este proceso para las demás colecciones: games, caches, etc.`
-    `// Define los campos y los índices de acuerdo a tus requisitos.`
-    `// ...`
+    // Repite este proceso para las demás colecciones: games, caches, etc.
+    // Define los campos y los índices de acuerdo a tus requisitos.
+    // ...
 
-    `// Ejemplo para otra colección (juegos):`
-    `// const gamesCollection = await db.createCollection('games', { ... });`
-    `// await gamesCollection.createIndex({ "GameID": 1 }, { unique: true });`
+    // Ejemplo para otra colección (juegos):
+    // const gamesCollection = await db.createCollection('games', { ... });
+    // await gamesCollection.createIndex({ "GameID": 1 }, { unique: true });
 
-    `// Continúa con la creación de todas las colecciones necesarias`
-`}`
+    // Continúa con la creación de todas las colecciones necesarias
+}
 
-`main().catch(console.error);`
+main().catch(console.error);
+`
